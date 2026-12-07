@@ -1,10 +1,10 @@
 [project]
 name = "pdf-to-word"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.0.0"
+description = "Convert pdf document to word"
 readme = "README.md"
 authors = [
-    { name = "Asahel Enock Kigen", email = "kirwaasahel@gmail.com" }
+    { name = "Asahel-code" }
 ]
 requires-python = ">=3.12"
 dependencies = [
