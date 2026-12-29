@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from .utils import convert_pdf
+from .utils import convert_pdf, merge_pdfs
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -20,6 +20,17 @@ def main() -> int:
         default=PROJECT_ROOT / "words",
         help="Directory for converted Word files (default: ./words)",
     )
+    parser.add_argument(
+        "--merge",
+        action="store_true",
+        help="Merge all PDFs in the input directory instead of converting them",
+    )
+    parser.add_argument(
+        "--merge-output",
+        type=Path,
+        default=PROJECT_ROOT / "merged_pdfs" / "merged.pdf",
+        help="Output PDF path when using --merge (default: ./merged_pdfs/merged.pdf)",
+    )
     args = parser.parse_args()
 
     if not args.input_dir.is_dir():
@@ -28,6 +39,12 @@ def main() -> int:
     pdf_files = sorted(args.input_dir.glob("*.pdf"))
     if not pdf_files:
         parser.error(f"no PDF files found in: {args.input_dir}")
+
+    if args.merge:
+        args.merge_output.parent.mkdir(parents=True, exist_ok=True)
+        merge_pdfs(pdf_files, args.merge_output)
+        print(f"Merged {len(pdf_files)} PDFs -> {args.merge_output}")
+        return 0
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for pdf_file in pdf_files:

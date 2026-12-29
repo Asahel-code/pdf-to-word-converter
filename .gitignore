@@ -13,3 +13,5 @@ wheels/
 !/pdfs/.gitkeep
 /words/*
 !/words/.gitkeep
+/merged_pdfs/*
+!/merged_pdfs/.gitkeep
